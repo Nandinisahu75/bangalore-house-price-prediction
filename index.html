@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangalore House Price Predictor</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url('https://images.unsplash.com/photo-1501183638710-841dd1904471');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            font-family: "Poppins", sans-serif;
+            color: #fff;
+            height: 100vh;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: -1;
+        }
+
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background-color: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #ffcc70;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 8px;
+            background-color: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #ffcc70;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ffd591;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ff9d;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <h1>🏠 Bangalore House Price Prediction</h1>
+        <form action="/predict" method="POST">
+            <label for="location">Select Location:</label>
+            <select name="location" id="location" required>
+                {% for loc in locations %}
+                <option value="{{ loc }}">{{ loc }}</option>
+                {% endfor %}
+            </select>
+
+
+            <label for="sqft">Enter Square Feet:</label>
+            <input type="number" id="sqft" name="total_sqft" placeholder="e.g. 1200" required>
+
+            <label for="bhk">Enter BHK:</label>
+            <input type="number" id="bhk" name="bhk" placeholder="e.g. 2" required>
+
+            <label for="bath">Enter Number of Bathrooms:</label>
+            <input type="number" id="bath" name="bath" placeholder="e.g. 2" required>
+
+            <button type="submit">Predict Price</button>
+            <button type="button" onclick="window.location.reload()">🔁 New Prediction</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            Predicted Price: ₹ {{ prediction }} Lakhs
+        </div>
+        {% endif %}
+    </div>
+    <script>
+    // Reset form inputs automatically after prediction
+    document.addEventListener("DOMContentLoaded", function() {
+        const priceText = document.querySelector(".result"); // tumhara predicted price wala div
+        const form = document.querySelector("form");
+
+        if (priceText && priceText.innerText.trim() !== "") {
+            // Result show hone ke baad input ko re-enable aur clear kar do
+            const inputs = form.querySelectorAll("input, select");
+            inputs.forEach(el => {
+                el.disabled = false;      // ensure dropdown active rahe
+                el.style.backgroundColor = "white"; // white background dikhe
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
